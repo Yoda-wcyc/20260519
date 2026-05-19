@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yoda × Claude｜市場觀察 2026-05-19</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+:root{
+  --fb:'IBM Plex Mono',monospace; --fm:'Noto Sans TC',sans-serif; --fs:24px;
+  --bg:#0d0f11; --bg2:#131618; --fg:#e8eaed; --fg2:#8a9099;
+  --acc:#00d4aa; --warn:#f59e0b; --danger:#ef4444;
+  --border:#232830; --tag-bg:#1a2030; --gap:1px;
+}
+.light{ --bg:#f4f5f7; --bg2:#ffffff; --fg:#1a1d21; --fg2:#5a6070; --border:#dde1e8; --tag-bg:#eef0f5; }
+.sz-s{--fs:21px} .sz-m{--fs:24px} .sz-l{--fs:27px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--fm);font-size:var(--fs);line-height:1.6}
+
+/* ── Header ── */
+header{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:var(--gap) solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;font-family:var(--fb)}
+.brand{font-size:calc(var(--fs)*.85);color:var(--acc);letter-spacing:1px}
+.date-tag{font-size:calc(var(--fs)*.68);color:var(--fg2);margin-top:2px}
+.ctrl-row{display:flex;gap:5px}
+.ctrl-btn{background:none;border:1px solid var(--border);color:var(--fg2);cursor:pointer;padding:3px 9px;font-size:calc(var(--fs)*.68);font-family:var(--fb);transition:.15s}
+.ctrl-btn:hover,.ctrl-btn.on{border-color:var(--acc);color:var(--acc)}
+
+/* ── Meta bar ── */
+.meta-bar{display:flex;flex-wrap:wrap;background:var(--bg2);border-bottom:var(--gap) solid var(--border);padding:0 16px}
+.meta-item{display:flex;flex-direction:column;padding:10px 20px 10px 0;margin-right:20px;border-right:1px solid var(--border)}
+.meta-item:last-child{border-right:none}
+.meta-label{font-family:var(--fb);font-size:calc(var(--fs)*.58);color:var(--fg2);text-transform:uppercase;letter-spacing:.08em}
+.meta-value{font-family:var(--fb);font-size:calc(var(--fs)*1.1);font-weight:600;margin-top:2px}
+.mv-ok{color:#22c55e} .mv-warn{color:var(--warn)} .mv-danger{color:var(--danger)} .mv-acc{color:var(--acc)} .mv-dim{color:var(--fg2)}
+
+/* ── Section label ── */
+.sec{font-family:var(--fb);font-size:calc(var(--fs)*.76);color:var(--acc);letter-spacing:1px;padding:10px 16px 6px;background:var(--bg);border-bottom:var(--gap) solid var(--border);text-transform:uppercase}
+
+/* ── Grid / Card ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--gap);background:var(--border);margin:var(--gap)}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.full{grid-column:1/-1}
+.card{background:var(--bg2);padding:14px 16px}
+.hd{font-family:var(--fb);font-size:calc(var(--fs)*.74);color:var(--fg2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
+.val{font-family:var(--fb);font-size:calc(var(--fs)*2.1);font-weight:600;line-height:1.1}
+.sub{font-size:calc(var(--fs)*.72);color:var(--fg2);margin-top:4px}
+
+/* ── Accordion ──
+   多開模式：.exp-panel 預設 display:none，
+   點擊 .tb 後 toggle .open，互不干擾 */
+.exp-panel{display:none;background:var(--bg2);padding:14px 16px;font-size:calc(var(--fs)*.8);border-top:var(--gap) solid var(--border)}
+.exp-panel.open{display:block}
+.tb{cursor:pointer;font-size:calc(var(--fs)*.66);color:var(--acc);font-family:var(--fb);background:none;border:1px solid transparent;padding:1px 8px;margin-left:8px;transition:.15s}
+.tb:hover{border-color:var(--acc)}
+.tb.open{border-color:var(--acc);background:rgba(0,212,170,.08)}
+
+/* ── 摘要句（每節標題下方可見） ── */
+.sec-summary{font-size:calc(var(--fs)*.76);color:var(--fg2);font-style:italic;margin-bottom:8px;line-height:1.6;border-left:2px solid var(--acc);padding-left:10px}
+
+/* ── 散文結語（展開後，細節底部） ── */
+.prose{font-size:calc(var(--fs)*.78);color:var(--fg2);font-style:italic;line-height:1.85;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+
+/* ── Tables ── */
+table{width:100%;border-collapse:collapse;font-size:calc(var(--fs)*.78)}
+th{font-family:var(--fb);font-weight:600;color:var(--fg2);font-size:calc(var(--fs)*.66);text-align:left;padding:4px 8px;border-bottom:1px solid var(--border)}
+td{padding:4px 8px;border-bottom:1px solid rgba(255,255,255,.04)}
+tr:last-child td{border-bottom:none}
+.light td{border-bottom-color:rgba(0,0,0,.04)}
+.ht{overflow-x:auto} .ht table{min-width:700px}
+
+/* ── Tags ── */
+.tag{display:inline-block;background:var(--tag-bg);font-family:var(--fb);font-size:calc(var(--fs)*.63);padding:2px 7px;margin:2px}
+.ts{background:rgba(34,197,94,.1);color:#22c55e}
+.tw{background:rgba(239,68,68,.1);color:#ef4444}
+.tn{background:rgba(245,158,11,.1);color:#f59e0b}
+.ta{background:rgba(0,212,170,.1);color:var(--acc)}
+
+/* ── Color helpers ── */
+.r{color:#ef4444} .g{color:#22c55e} .y{color:#f59e0b} .a{color:var(--acc)} .d{color:var(--fg2)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.dr{background:#ef4444} .dg{background:#22c55e} .dy{background:#f59e0b}
+
+/* ── Alerts ── */
+.alert{font-family:var(--fb);font-size:calc(var(--fs)*.72);padding:6px 10px;margin-bottom:6px;border-left:3px solid var(--warn);background:rgba(245,158,11,.08)}
+.alert.dk{border-color:#ef4444;background:rgba(239,68,68,.08)}
+.alert.ok{border-color:#22c55e;background:rgba(34,197,94,.08)}
+
+/* ── ETF Flow rows ── */
+.flow-row{display:grid;grid-template-columns:72px 80px 1fr 1fr;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:calc(var(--fs)*.76)}
+.flow-row:last-child{border-bottom:none}
+.flow-ticker{font-family:var(--fb);color:var(--acc);font-weight:600}
+.flow-5d{font-family:var(--fb);text-align:right}
+.flow-desc{color:var(--fg2)}
+
+/* ── Defense rows ── */
+.def-row{display:grid;grid-template-columns:4px 110px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);align-items:start}
+.def-row:last-child{border-bottom:none}
+.def-line{border-radius:2px;width:4px;align-self:stretch}
+.def-line-r{background:#ef4444} .def-line-y{background:var(--warn)} .def-line-g{background:#22c55e}
+.def-label{font-family:var(--fb);font-size:calc(var(--fs)*.68);color:var(--fg2)}
+.def-status{font-family:var(--fb);font-size:calc(var(--fs)*.72);font-weight:600;margin-bottom:4px}
+.def-body{font-size:calc(var(--fs)*.78);color:var(--fg);line-height:1.65}
+
+/* ── Report section ── */
+.report{font-size:calc(var(--fs)*.83);line-height:1.85}
+.report h4{font-family:var(--fb);font-size:calc(var(--fs)*.73);color:var(--acc);margin:14px 0 6px;text-transform:uppercase}
+.report p{margin-bottom:10px}
+.sline{font-family:var(--fb);font-size:calc(var(--fs)*.78);padding:8px 12px;border-left:3px solid var(--acc);background:rgba(0,212,170,.06);margin-top:8px}
+
+/* ── Progress bars ── */
+.bw{margin-top:6px}
+.bl{font-size:calc(var(--fs)*.72);color:var(--fg2);display:flex;justify-content:space-between}
+.bt{height:5px;background:var(--border);margin-top:3px}
+.bf{height:100%;transition:width .3s}
+
+/* ── Group label ── */
+.grp{font-family:var(--fb);font-size:calc(var(--fs)*.66);color:var(--fg2);padding:6px 0 2px;border-bottom:1px solid var(--border);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.grp.rl{color:#ef4444}
+
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body class="sz-m">
+
+<header>
+  <div>
+    <div class="brand">YODA × CLAUDE｜市場觀察</div>
+    <div class="date-tag">2026-05-19　Mon Close　v2026-05-19</div>
+  </div>
+  <div class="ctrl-row">
+    <button class="ctrl-btn" onclick="sz('s')">小</button>
+    <button class="ctrl-btn on" onclick="sz('m')">中</button>
+    <button class="ctrl-btn" onclick="sz('l')">大</button>
+    <button class="ctrl-btn" onclick="th()">深</button>
+    <button class="ctrl-btn" id="thb">淺</button>
+  </div>
+</header>
+
+<!-- ── Meta Bar ── -->
+<div class="meta-bar">
+  <div class="meta-item"><span class="meta-label">US10Y</span><span class="meta-value mv-warn">4.595%</span></div>
+  <div class="meta-item"><span class="meta-label">US2Y</span><span class="meta-value mv-dim">4.05%</span></div>
+  <div class="meta-item"><span class="meta-label">VIX</span><span class="meta-value mv-ok">17.81</span></div>
+  <div class="meta-item"><span class="meta-label">P/C Ratio</span><span class="meta-value mv-danger">0.37</span></div>
+  <div class="meta-item"><span class="meta-label">QQQ</span><span class="meta-value mv-acc">$705.67</span></div>
+  <div class="meta-item"><span class="meta-label">Max Pain</span><span class="meta-value mv-warn">$650</span></div>
+  <div class="meta-item"><span class="meta-label">HY OAS</span><span class="meta-value mv-dim">2.8%</span></div>
+  <div class="meta-item"><span class="meta-label">MOVE</span><span class="meta-value mv-ok">86.07</span></div>
+</div>
+
+
+<!-- ════════════════════════════════
+     一｜利率環境
+════════════════════════════════ -->
+<div class="sec">▸ 一　利率環境</div>
+<div class="grid">
+  <div class="card full">
+    <div class="sec-summary">10Y 殖利率升至近一年高位 4.595%，升息概率升至 45%；殖利率曲線去反轉完成，但長端持續上行正對成長股估值形成天花板壓力。</div>
+    <div class="hd">殖利率快照
+      <button class="tb" onclick="tog('s1a')">展開</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:4px">
+      <span class="tag tn">10Y 4.595% 近一年高</span><span class="tag tn">利差 +54.5bp 正斜率</span><span class="tag tw">CME 升息概率 45%</span><span class="tag ta">Fed 上限 3.75% 不動</span>
+    </div>
+  </div>
+  <div class="exp-panel full" id="s1a">
+    <table>
+      <tr><th>指標</th><th>數值</th><th>判讀</th></tr>
+      
+      <tr><td>US2Y</td><td>4.05%</td><td class="d">—</td></tr>
+      <tr><td>US10Y</td><td class="y">4.595%（近一年高）</td><td class="y">⚠ 成長股估值壓力</td></tr>
+      <tr><td>10Y－2Y 利差</td><td class="g">+54.5bp</td><td class="g">正斜率，去反轉完成</td></tr>
+      <tr><td>SOFR</td><td>3.55%</td><td class="g">貨幣市場正常</td></tr>
+      <tr><td>IORB</td><td>3.65%</td><td class="d">Fed 4/30 實施</td></tr>
+      <tr><td>Fed 目標上限</td><td>3.75%</td><td class="g">4/29 維持不動</td></tr>
+      <tr><td>CME 升息概率（年內）</td><td class="r">45%</td><td class="r">市場預期已轉向</td></tr>
+    
+    </table>
+    <div class="prose">殖利率曲線恢復正斜率是經濟韌性的正面信號，但 10Y 持續上行才是這份報告的主軸威脅。油價驅動的通膨若未在未來兩個月降溫，Fed 將面臨被迫升息的政治壓力，屆時長端利率的上衝將不再是「預期定價」，而是真實衝擊。在此之前，成長股的合理本益比已在悄然收縮。</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════
+     二｜情緒與流動性
+════════════════════════════════ -->
+<div class="sec">▸ 二　情緒與流動性</div>
+<div class="grid">
+  <div class="card full">
+    <div class="sec-summary">VIX 平靜、信用市場無壓力，但 P/C Ratio 跌至 0.37 的歷史頭部警戒線；聰明錢正悄悄把 3x 槓桿換成 2x，降槓桿訊號比 VIX 領先 2–4 週。</div>
+    <div class="hd">波動率 ╱ 槓桿 ETF 流向
+      <button class="tb" onclick="tog('s2a')">展開</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:4px">
+      <span class="tag tw">P/C 0.37 頭部先行</span><span class="tag tn">VX1 20.16 隱性對沖</span><span class="tag ta">HY OAS 2.8% 虛假平靜</span><span class="tag tw">SOXL 5D −$852M</span>
+    </div>
+  </div>
+  <div class="exp-panel full" id="s2a">
+    <div class="grp">波動率期限結構</div>
+    <table>
+      <tr><th>指標</th><th>數值</th><th>判讀</th></tr>
+      
+      <tr><td>VIX</td><td class="g">17.81</td><td class="g">表面平靜</td></tr>
+      <tr><td>VX1</td><td class="y">20.16</td><td class="y">比 VIX 高 2.35pt，隱性對沖</td></tr>
+      <tr><td>VX2</td><td>21.47</td><td class="g">正向期限結構</td></tr>
+      <tr><td>MOVE</td><td class="g">86.07（均值~100）</td><td class="g">債市暫穩</td></tr>
+      <tr><td>HY OAS</td><td class="y">2.8%（歷史低位）</td><td class="y">⚠ 榮景期末尾特徵</td></tr>
+      <tr><td>P/C Ratio</td><td class="r">0.37</td><td class="r">🔴 頭部區域先行指標</td></tr>
+    
+    </table>
+    <div class="grp" style="margin-top:14px">槓桿 ETF 5D 資金流向</div>
+    <div class="flow-row" style="font-family:var(--fb);font-size:calc(var(--fs)*.66);color:var(--fg2)">
+      <span>Ticker</span><span style="text-align:right">5D Flow</span><span>1M Flow</span><span>訊號</span>
+    </div>
+    
+      <div class="flow-row"><span class="flow-ticker">TQQQ</span><span class="flow-5d r">−$668M</span><span class="flow-desc">1M −$5.53B</span><span class="flow-desc r">持續流出</span></div>
+      <div class="flow-row"><span class="flow-ticker">SOXL</span><span class="flow-5d r">−$852M</span><span class="flow-desc">1M −$4.55B</span><span class="flow-desc r">大量流出</span></div>
+      <div class="flow-row"><span class="flow-ticker">QLD</span><span class="flow-5d g">+$37M</span><span class="flow-desc">1M +$670M</span><span class="flow-desc g">雙週期流入</span></div>
+      <div class="flow-row"><span class="flow-ticker">UPRO</span><span class="flow-5d g">+$25M</span><span class="flow-desc">1M −$377M</span><span class="flow-desc y">短期微回，中期仍出</span></div>
+    
+    <div class="prose">情緒數據呈現一個矛盾的整體：表面上 VIX 平靜、信用利差無虞，骨子裡卻是 P/C 跌至 0.37 的自滿極限，同時聰明錢正悄悄把 3x 槓桿換成 2x。市場的平靜不是底氣，而是在高峰期常見的集體麻痺——槓桿 ETF 的流出訊號通常比 VIX 早 2 至 4 週反應真實風險。</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════
+     三｜板塊輪動
+════════════════════════════════ -->
+<div class="sec">▸ 三　板塊輪動</div>
+<div class="grid">
+  <div class="card full">
+    <div class="sec-summary">能源與半導體 AI 雙強領跑，房屋建築與金礦在高利率下潰敗；防禦性消費 XLP 短期追買出現，是輪動轉向的第一道警示燈。</div>
+    <div class="hd">強弱板塊 ╱ 動能轉折
+      <button class="tb" onclick="tog('s3a')">展開</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:4px">
+      <span class="tag ts">能源 OIH/XOP 強</span><span class="tag ts">半導體 DRAM Rank 98</span><span class="tag tw">ITB Rank 4 潰敗</span><span class="tag tn">XLP 短期避險苗頭</span>
+    </div>
+  </div>
+  <div class="exp-panel full" id="s3a">
+    <div class="grp">強勢板塊（Rank &gt; 70）</div>
+    <table>
+      <tr><th>ETF</th><th>Rank</th><th>REL5</th><th>REL20</th><th>驅動</th></tr>
+      
+      <tr><td class="a">DRAM / SOXX / SMH</td><td class="g">98 / 96 / 94</td><td class="g">+36% / +14% / +13%</td><td class="g">高</td><td>AI 資本週期主旋律</td></tr>
+      <tr><td class="a">OIH / XOP / XLE / FCG</td><td class="g">85 / 80 / 76 / 74</td><td class="g">+9% / +5% / +6% / +5%</td><td class="g">高</td><td>油價＋霍爾木茲驅動</td></tr>
+      <tr><td class="a">CIBR / HACK</td><td class="g">80 / 77</td><td class="g">+16% / +11%</td><td class="g">高</td><td>地緣政治需求升溫</td></tr>
+    
+    </table>
+    <div class="grp" style="margin-top:14px">弱勢板塊（Rank &lt; 20）</div>
+    <table>
+      <tr><th>ETF</th><th>Rank</th><th>REL5</th><th>REL20</th><th>原因</th></tr>
+      
+      <tr><td class="a">ITB / XHB（房屋建築）</td><td class="r">4 / 6</td><td class="r">−16% / −16%</td><td class="r">低</td><td>利率直接打壓</td></tr>
+      <tr><td class="a">GDX / SIL（金礦）</td><td class="r">18 / 28</td><td class="r">−16% / −13%</td><td class="r">低</td><td>高實質利率壓制黃金</td></tr>
+      <tr><td class="a">IHI（醫療設備）</td><td class="r">5</td><td class="r">−11%</td><td class="r">低</td><td>—</td></tr>
+      <tr><td class="a">KWEB（中國網路）</td><td class="r">6</td><td class="r">−11%</td><td class="r">低</td><td>地緣政治折價</td></tr>
+    
+    </table>
+    <div class="grp" style="margin-top:14px">短期動能轉折（REL5 明顯強於 REL20）</div>
+    <table>
+      <tr><th>ETF</th><th>REL5</th><th>REL20</th><th>意義</th></tr>
+      
+      <tr><td class="a">XLP</td><td class="g">+3.12%</td><td class="d">+0.04%</td><td class="y">防禦性消費被短期追買，避險苗頭</td></tr>
+      <tr><td class="a">XLV</td><td class="g">+1.96%</td><td class="r">−5.38%</td><td class="y">醫療短期反彈，中期仍弱</td></tr>
+      <tr><td class="a">XLE</td><td class="g">+6.05%</td><td class="g">+5.78%</td><td class="g">短中同步強，能源持續</td></tr>
+    
+    </table>
+    <div class="prose">輪動結構清晰且邏輯自洽：能源因地緣衝突溢價，半導體因 AI 需求持續，而房屋與金礦則在高利率環境下雙雙潰敗。最值得注意的是 XLP 的短期追買——當防禦性消費突然走強，往往意味部分資金已在悄悄轉移陣地。這不是恐慌，但是第一道警示燈的亮起。</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════
+     四｜主題 ETF 溫度
+════════════════════════════════ -->
+<div class="sec">▸ 四　主題 ETF 溫度</div>
+<div class="grid">
+  <div class="card full">
+    <div class="sec-summary">DXYZ 拿下全市場 Rank 99，是投機溫度到達沸點的具體證明；半導體法人持倉結構仍健康，但 SOXL 大量流出顯示散戶槓桿正在退場。</div>
+    <div class="hd">投機溫度計 ╱ AI 半導體週期
+      <button class="tb" onclick="tog('s4a')">展開</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:4px">
+      <span class="tag tw">DXYZ Rank 99 過熱頂點</span><span class="tag tn">MEME 1D −5.86% 退潮</span><span class="tag ts">SOXX/DRAM 法人仍持</span><span class="tag tw">SOXL 1M −$4.55B</span>
+    </div>
+  </div>
+  <div class="exp-panel full" id="s4a">
+    <div class="grp">投機溫度計</div>
+    <table>
+      <tr><th>標的</th><th>Rank</th><th>YTD</th><th>1D%</th><th>REL5</th><th>REL20</th><th>狀態</th></tr>
+      
+      <tr><td class="a">MEME</td><td class="y">87</td><td class="g">+50.32%</td><td class="r">−5.86%</td><td class="r">−2.48%</td><td class="g">+28.41%</td><td><span class="tag tn">高位退潮</span></td></tr>
+      <tr><td class="a">DXYZ</td><td class="r">99</td><td class="g">+73.03%</td><td class="g">+11.30%</td><td class="r">−25.52%</td><td class="g">+86.68%</td><td><span class="tag tw">過熱頂點 ⚠</span></td></tr>
+      <tr><td class="a">ARKK</td><td class="d">35</td><td class="r">−3.13%</td><td class="r">−0.52%</td><td class="r">−6.81%</td><td class="r">−1.80%</td><td><span class="tag">中性</span></td></tr>
+    
+    </table>
+    <div class="grp" style="margin-top:14px">半導體 ╱ AI 週期</div>
+    <table>
+      <tr><th>標的</th><th>Rank</th><th>YTD</th><th>REL20</th><th>法人行為</th></tr>
+      
+      <tr><td class="a">SOXX</td><td class="g">96</td><td class="g">+64.66%</td><td class="g">+30.72%</td><td>法人持續加碼，非槓桿</td></tr>
+      <tr><td class="a">DRAM</td><td class="g">98</td><td class="g">+77.67%</td><td class="g">+69.42%</td><td>記憶體週期頂端，高位謹慎</td></tr>
+      <tr><td class="a">SOXL (3x)</td><td class="d">—</td><td class="g">+高</td><td class="d">—</td><td class="r">5D −$852M，散戶槓桿退場</td></tr>
+    
+    </table>
+    <div class="prose">DXYZ 拿到 Rank 99 這件事，本身就是市場溫度計到達沸點的具體證明。歷史上每一次投機旗手拿到全市場最高排名的時候，距離板塊降溫都不超過數週。MEME 單日 −5.86% 的回落也在呼應同一個邏輯：追逐極限報酬的資金正在鬆動，主題熱度的退潮通常從邊緣開始，再往核心蔓延。</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════
+     五｜選擇權結構
+════════════════════════════════ -->
+<div class="sec">▸ 五　選擇權結構</div>
+<div class="grid">
+  <div class="card full">
+    <div class="sec-summary">QQQ Max Pain $650 vs 現價 $705，高出 8.5%；到期前 4 週引力開始增強，$700 支撐、$750 壓力，期權結構整體偏向下行偏壓。</div>
+    <div class="hd">Max Pain ╱ Call ╱ Put 牆
+      <button class="tb" onclick="tog('s5a')">展開</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:4px">
+      <span class="tag tn">Max Pain $650，高出 8.5%</span><span class="tag ts">Put OI $720-$690 Gamma 支撐</span><span class="tag tw">Call OI $750-$845 阻力明確</span>
+    </div>
+  </div>
+  <div class="exp-panel full" id="s5a">
+    <table>
+      <tr><th>項目</th><th>數值</th><th>判讀</th></tr>
+      
+      <tr><td>到期日</td><td class="a">Jun 18, 2026</td><td>距今約 4 週</td></tr>
+      <tr><td>現價</td><td>$705.67</td><td class="d">—</td></tr>
+      <tr><td>Max Pain</td><td class="y">$650.00</td><td class="y">高出 8.5%，引力增強中</td></tr>
+      <tr><td>Put 牆</td><td>$175–$630</td><td class="g">深度虛值，非即時威脅</td></tr>
+      <tr><td>Call 牆</td><td>$640 起建，$700+ 加速堆積</td><td class="y">現價在 Call 牆中段</td></tr>
+      <tr><td>Put OI 前5</td><td class="g">$720 / $710 / $700 / $695 / $690</td><td class="g">Gamma 支撐帶</td></tr>
+      <tr><td>Call OI 前5</td><td class="r">$750 / $800 / $820 / $850 / $845</td><td class="r">上方阻力明確</td></tr>
+      <tr><td>操作框架</td><td class="a">支撐 $700　│　壓力 $750</td><td class="d">—</td></tr>
+    
+    </table>
+    <div class="grp" style="margin-top:14px">Gamma 防線圖示</div>
+    <div style="position:relative;height:60px;margin:16px 0 40px">
+      <div style="position:absolute;left:0;right:0;top:20px;height:4px;background:var(--border)"></div>
+      
+      <div style="position:absolute;left:3%;top:8px;width:2px;height:24px;background:#3b82f6"></div>
+      <div style="position:absolute;left:3%;top:36px;font-family:var(--fb);font-size:calc(var(--fs)*.6);color:#3b82f6">🔵Put牆$630</div>
+      <div style="position:absolute;left:40%;top:8px;width:2px;height:24px;background:#22c55e"></div>
+      <div style="position:absolute;left:40%;top:36px;font-family:var(--fb);font-size:calc(var(--fs)*.6);color:#22c55e">🟢$700支撐</div>
+      <div style="position:absolute;left:50%;top:8px;width:2px;height:24px;background:#9ca3af"></div>
+      <div style="position:absolute;left:50%;top:36px;font-family:var(--fb);font-size:calc(var(--fs)*.6);color:#9ca3af">⚪$650 MaxPain</div>
+      <div style="position:absolute;left:62%;top:4px;width:3px;height:32px;background:var(--acc)"></div>
+      <div style="position:absolute;left:62%;top:38px;font-family:var(--fb);font-size:calc(var(--fs)*.6);color:var(--acc)">▶$705現價</div>
+      <div style="position:absolute;left:76%;top:8px;width:2px;height:24px;background:#f59e0b"></div>
+      <div style="position:absolute;left:76%;top:36px;font-family:var(--fb);font-size:calc(var(--fs)*.6);color:#f59e0b">🟠$750壓力</div>
+      <div style="position:absolute;right:2%;top:8px;width:2px;height:24px;background:#ef4444"></div>
+      <div style="position:absolute;right:2%;top:36px;font-family:var(--fb);font-size:calc(var(--fs)*.6);color:#ef4444;text-align:right;transform:translateX(50%)">🔴$845</div>
+    
+    </div>
+    <div class="prose">Max Pain 與現價相差 8.5%，在 4 週到期窗口內是相當大的引力距離。做市商為維持 Gamma 中性的對沖行為，將在 $700–$720 區間持續托底，但這份支撐會隨著時間遞減。若大盤在到期前兩週仍無法有效突破 $750，引力將壓著 QQQ 緩步走回 $680 附近。期權結構告訴我們：現在不是追高的時機，而是耐心等待回調後再佈局的時機。</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════
+     六｜三道防線
+════════════════════════════════ -->
+<div class="sec">▸ 六　三道防線</div>
+<div class="grid">
+  <div class="card full">
+    <div class="sec-summary">第一道油價已告警，第二道殖利率警戒中，第三道流動性仍在觀察——導火線已點，但系統性熔斷尚未到來，緩衝窗口正在縮短。</div>
+    <div class="hd">防線狀態
+      <button class="tb" onclick="tog('s6a')">展開</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:4px">
+      <span class="tag tw">第一道 油價 🔴告警</span><span class="tag tn">第二道 殖利率 🟡警戒中</span><span class="tag ts">第三道 流動性 🟢觀察</span>
+    </div>
+  </div>
+  <div class="exp-panel full" id="s6a">
+    
+      <div class="def-row">
+        <div class="def-line def-line-r"></div>
+        <div class="def-label">第一道<br>油價</div>
+        <div class="def-body"><div class="def-status r">🔴 告警</div>WTI ~$105–108，霍爾木茲封鎖未解，油價持續走高，通膨源頭仍在燃燒。</div>
+      </div>
+      <div class="def-row">
+        <div class="def-line def-line-y"></div>
+        <div class="def-label">第二道<br>殖利率</div>
+        <div class="def-body"><div class="def-status y">🟡 警戒中</div>US10Y 4.595% 近一年高，CME 升息概率 45%，長端利率上行施壓估值。</div>
+      </div>
+      <div class="def-row">
+        <div class="def-line def-line-g"></div>
+        <div class="def-label">第三道<br>流動性</div>
+        <div class="def-body"><div class="def-status g">🟢 觀察</div>SOFR 3.55% 貨幣市場尚正常，但 QT＋升息預期形成隱性緊縮。</div>
+      </div>
+    
+    <div class="prose">三道防線的狀態像一根導火線：油價點火在前，殖利率升溫跟進，流動性尚未引爆但火苗已近。歷史上三道防線同步亮紅往往是系統性回調的 4 至 8 週前兆，當前第三道仍在「觀察」階段，意味著真正的熔斷尚未到來——但留給市場的緩衝時間，正在以肉眼可見的速度縮短。</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════
+     綜合結語
+════════════════════════════════ -->
+<div class="sec">▸ 綜合結語</div>
+<div class="grid">
+  <div class="card full">
+    <div class="report">
+      <p>榮景期中後段，持股水位應<span class="a">「持有但遞減」</span>。能源／半導體／網路安全仍是動能核心，但 <span class="r">P/C 0.37 + DXYZ Rank 99 + TQQQ 大流出</span>，三者同時出現是罕見的頭部組合訊號。QQQ 現價在 Call 牆中段，Max Pain $650 的引力將在到期前逐步增強。</p>
+      <div class="sline" style="margin-top:14px">不追加 3x 槓桿，科技部位可以 <span class="a">QLD（2x）替代 TQQQ（3x）</span>作為過渡</div>
+      <div class="sline" style="margin-top:6px">能源逢回調仍可持有，但切勿在現價追高 <span class="a">OIH／XOP</span></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Footer -->
+<div style="text-align:center;padding:20px;font-family:var(--fb);font-size:calc(var(--fs)*.63);color:var(--fg2);border-top:var(--gap) solid var(--border);margin-top:var(--gap)">
+  Yoda × Claude｜市場觀察 2026-05-19｜v2026-05-19｜僅供研究參考，不構成任何投資建議
+</div>
+
+<script>
+/* 字體大小 */
+function sz(s){
+  document.body.className=document.body.className.replace(/sz-\w+/,'');
+  document.body.classList.add('sz-'+s);
+  document.querySelectorAll('.ctrl-btn').forEach(b=>{
+    if(['小','中','大'].includes(b.textContent))
+      b.classList.toggle('on',b.textContent==={s:'小',m:'中',l:'大'}[s]);
+  });
+}
+/* 深淺切換 */
+function th(){
+  document.body.classList.toggle('light');
+  document.getElementById('thb').textContent=document.body.classList.contains('light')?'深':'淺';
+}
+/* 多開手風琴：每個面板獨立 toggle，互不影響 */
+function tog(id){
+  const panel=document.getElementById(id);
+  if(!panel)return;
+  const btn=panel.previousElementSibling.querySelector('.tb');
+  panel.classList.toggle('open');
+  if(btn)btn.classList.toggle('open',panel.classList.contains('open'));
+}
+</script>
+</body>
+</html>
